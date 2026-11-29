@@ -1,0 +1,17 @@
+{
+  "name": "becj.k 액자",
+  "short_name": "액자",
+  "description": "사진에 인스타그램용 흰 프레임과 @becj.k 서명을 입히는 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eceae6",
+  "theme_color": "#2f3a40",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

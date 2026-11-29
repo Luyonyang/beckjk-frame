@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>becj.k 액자</title>
+<meta name="theme-color" content="#2f3a40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#eceae6;--panel:#f7f6f3;--fg:#1d1c1a;--muted:#6e6b65;--line:#d6d3cd;
+  --accent:#2f3a40;--accent-fg:#f7f6f3;--ok:#3d6b4f;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08);
+  --sans:'Inter',system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#161615;--panel:#1f1f1d;--fg:#ecebe7;--muted:#9c9890;--line:#34332f;--accent:#d9dcd8;--accent-fg:#161615;--ok:#8fc4a1;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 96px) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.spec{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.iconbtn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;padding:8px 12px;font:500 13px var(--sans);cursor:pointer}
+details.settings{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+details.settings summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+details.settings summary::-webkit-details-marker{display:none}
+.sumval{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.sbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:9px;padding:10px 12px;font:400 16px var(--sans)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--fg);font:400 13px var(--sans);padding:10px 4px;cursor:pointer;line-height:1.3}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.seg small{display:block;font-size:10.5px;opacity:.75}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.quality{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.quality b{color:var(--fg);font-weight:600}
+.status{font-size:13px;color:var(--muted);min-height:1.2em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card img{width:100%;height:auto;display:block;box-shadow:var(--shadow);background:#fff}
+.meta{display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.meta span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:40px 16px;text-align:center;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;justify-content:center}
+.bar .inner{max-width:720px;width:100%;display:flex;gap:10px}
+.btn{flex:1;appearance:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);font:600 15px var(--sans);padding:14px 10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.iconbtn:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>becj.k 액자</h1>
+      <div class="spec" id="specLine">1080 × 1350 · PNG 무손실</div>
+    </div>
+    <button class="iconbtn" id="clear" type="button">비우기</button>
+  </header>
+
+  <details class="settings" id="settings">
+    <summary><span>설정</span><span class="sumval" id="sumval"></span></summary>
+    <div class="sbody">
+      <div class="field">
+        <span class="label">출력 크기</span>
+        <div class="seg" id="out">
+          <button type="button" data-v="ig">인스타그램<small>1080 × 1350</small></button>
+          <button type="button" data-v="native">원본 화소<small>축소 없음 · 보관·인화용</small></button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="sig">서명</label>
+        <input id="sig" type="text" autocomplete="off" spellcheck="false">
+        <label class="check"><input id="sigOn" type="checkbox"> 서명 넣기</label>
+      </div>
+      <div class="field">
+        <span class="label">사진 모양</span>
+        <div class="seg" id="shape">
+          <button type="button" data-v="square">1:1 가운데 크롭</button>
+          <button type="button" data-v="keep">원본 비율</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">매트 색</span>
+        <div class="seg" id="mat">
+          <button type="button" data-v="#ffffff">흰색</button>
+          <button type="button" data-v="#f4f2ee">종이색</button>
+          <button type="button" data-v="#111111">검정</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="row"><label class="label" for="size">사진 폭</label><span class="val" id="sizeVal"></span></div>
+        <input id="size" type="range" min="900" max="1040" step="10">
+      </div>
+    </div>
+  </details>
+
+  <div class="quality" id="qbox"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="gallery" id="gallery"></div>
+  <div class="empty" id="empty">아래 ‘사진 고르기’로 보정을 끝낸 원본 사진을 고르세요.<br>여러 장을 한 번에 고를 수 있어요.</div>
+</div>
+
+<div class="bar"><div class="inner">
+  <button class="btn ghost" id="pick" type="button">사진 고르기</button>
+  <button class="btn ghost" id="save" type="button" disabled>저장</button>
+  <button class="btn" id="share" type="button" disabled>공유</button>
+</div></div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+
+<script>
+(function(){
+  const BASE_W=1080, BASE_H=1350;
+  const state={out:'ig',shape:'square',mat:'#ffffff',size:1000,sig:'@becj.k',sigOn:true};
+  try{const s=JSON.parse(localStorage.getItem('becjk-frame-app')||'null'); if(s) Object.assign(state,s);}catch(e){}
+  const persist=()=>{try{localStorage.setItem('becjk-frame-app',JSON.stringify(state));}catch(e){}};
+  const $=id=>document.getElementById(id);
+  let sources=[];   // {name, bmp}
+  let outputs=[];   // {name, blob, url, w, h}
+  let job=0;
+
+  // ---------- controls ----------
+  const setSeg=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  function syncUI(){
+    $('sig').value=state.sig; $('sigOn').checked=state.sigOn; $('size').value=state.size;
+    setSeg('out',state.out); setSeg('shape',state.shape); setSeg('mat',state.mat);
+    $('sizeVal').textContent=state.size+' / 1080 · 여백 '+((BASE_W-state.size)/2);
+    $('sumval').textContent=(state.out==='ig'?'1080×1350':'원본 화소')+' · '+(state.shape==='square'?'1:1':'원본 비율')+' · '+(state.sigOn?state.sig:'서명 없음');
+    $('specLine').textContent=(state.out==='ig'?'1080 × 1350':'원본 화소 · 4:5')+' · PNG 무손실';
+    $('qbox').innerHTML = state.out==='ig'
+      ? '<span><b>인스타그램 모드</b> · 인스타그램이 받는 최대 크기(1080×1350)로 정확히 맞춰서 인스타그램이 다시 줄이지 않게 해요.</span><span>축소는 반씩 여러 번 나눠 고품질로 하고, 저장은 PNG 무손실이에요. 이 앱에서 추가 압축은 없어요.</span>'
+      : '<span><b>원본 화소 모드</b> · 사진을 전혀 줄이거나 늘리지 않고 한 픽셀 그대로 붙이고, 매트를 그 크기에 맞춰 키워요.</span><span>PNG 무손실이라 화질 변화가 0이에요. 보관·인화용으로 쓰세요.</span>';
+  }
+  function bindSeg(id,key){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{state[key]=b.dataset.v; persist(); syncUI(); rebuild();}));}
+  bindSeg('out','out'); bindSeg('shape','shape'); bindSeg('mat','mat');
+  let t; const debounced=()=>{clearTimeout(t); t=setTimeout(rebuild,250);};
+  $('sig').addEventListener('input',e=>{state.sig=e.target.value; persist(); syncUI(); debounced();});
+  $('sigOn').addEventListener('change',e=>{state.sigOn=e.target.checked; persist(); syncUI(); rebuild();});
+  $('size').addEventListener('input',e=>{state.size=+e.target.value; persist(); syncUI(); debounced();});
+  syncUI();
+
+  // ---------- high quality resampling ----------
+  // Halve repeatedly with high-quality smoothing, then one final step. Avoids the aliasing of a single large downscale.
+  function resampleTo(src, sx, sy, sw, sh, dw, dh){
+    let cur=document.createElement('canvas'); cur.width=sw; cur.height=sh;
+    let g=cur.getContext('2d'); g.drawImage(src,sx,sy,sw,sh,0,0,sw,sh);
+    let w=sw, h=sh;
+    while(w/2>=dw && h/2>=dh){
+      const nw=Math.max(dw,Math.round(w/2)), nh=Math.max(dh,Math.round(h/2));
+      const nxt=document.createElement('canvas'); nxt.width=nw; nxt.height=nh;
+      const ng=nxt.getContext('2d'); ng.imageSmoothingEnabled=true; ng.imageSmoothingQuality='high';
+      ng.drawImage(cur,0,0,w,h,0,0,nw,nh);
+      cur.width=cur.height=0; cur=nxt; w=nw; h=nh;
+    }
+    if(w!==dw||h!==dh){
+      const fin=document.createElement('canvas'); fin.width=dw; fin.height=dh;
+      const fg=fin.getContext('2d'); fg.imageSmoothingEnabled=true; fg.imageSmoothingQuality='high';
+      fg.drawImage(cur,0,0,w,h,0,0,dw,dh); cur.width=cur.height=0; cur=fin;
+    }
+    return cur;
+  }
+
+  function compose(bmp){
+    const iw=bmp.width, ih=bmp.height;
+    let sx=0,sy=0,sw=iw,sh=ih;
+    if(state.shape==='square'){const s=Math.min(iw,ih); sx=Math.floor((iw-s)/2); sy=Math.floor((ih-s)/2); sw=sh=s;}
+    let W,H,dw,dh,scale;
+    if(state.out==='native'){
+      // photo drawn 1:1. Canvas grows so the photo keeps the same proportion of the mat.
+      dw=sw; dh=sh;
+      scale = (state.shape==='square') ? dw/state.size : Math.max(dw/state.size, dh/(BASE_H-(BASE_W-state.size)-60));
+      W=Math.round(BASE_W*scale); H=Math.round(BASE_H*scale);
+    }else{
+      W=BASE_W; H=BASE_H; scale=1;
+      if(state.shape==='square'){dw=dh=state.size;}
+      else{const maxW=state.size, maxH=BASE_H-(BASE_W-state.size)-60; const k=Math.min(maxW/sw,maxH/sh,1); dw=Math.round(sw*k); dh=Math.round(sh*k);}
+    }
+    const c=document.createElement('canvas'); c.width=W; c.height=H;
+    const g=c.getContext('2d');
+    g.fillStyle=state.mat; g.fillRect(0,0,W,H);
+    const x=Math.round((W-dw)/2), y=Math.round((H-dh)/2);
+    if(dw===sw && dh===sh){
+      g.imageSmoothingEnabled=false;                 // exact 1:1 copy, no interpolation
+      g.drawImage(bmp,sx,sy,sw,sh,x,y,dw,dh);
+    }else{
+      const r=resampleTo(bmp,sx,sy,sw,sh,dw,dh);
+      g.imageSmoothingEnabled=false;
+      g.drawImage(r,x,y); r.width=r.height=0;
+    }
+    if(state.sigOn && state.sig.trim()){
+      g.font='300 '+(17*scale).toFixed(1)+'px Inter, system-ui, sans-serif';
+      g.fillStyle = state.mat==='#111111' ? '#7d7d7d' : '#969696';
+      g.textAlign='right'; g.textBaseline='top';
+      g.fillText(state.sig.trim(), x+dw, y+dh+16*scale);
+    }
+    return c;
+  }
+
+  const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+
+  async function rebuild(){
+    const my=++job;
+    outputs.forEach(o=>URL.revokeObjectURL(o.url));
+    outputs=[]; drawGallery();
+    if(!sources.length) return;
+    $('status').textContent=sources.length+'장 만드는 중…';
+    for(const s of sources){
+      const c=compose(s.bmp);
+      const blob=await toBlob(c);
+      if(my!==job){c.width=c.height=0; return;}
+      outputs.push({name:s.name.replace(/\.[^.]+$/,'')+'_becjk.png', blob, url:URL.createObjectURL(blob), w:c.width, h:c.height, src:s.bmp.width+'×'+s.bmp.height});
+      c.width=c.height=0;
+      drawGallery();
+    }
+    $('status').textContent=outputs.length+'장 완성 · PNG 무손실';
+  }
+
+  function drawGallery(){
+    const gal=$('gallery'); gal.innerHTML='';
+    outputs.forEach(o=>{
+      const f=document.createElement('figure'); f.className='card';
+      const im=new Image(); im.src=o.url; im.alt=o.name; im.loading='lazy';
+      const m=document.createElement('div'); m.className='meta';
+      m.innerHTML='<span></span><span></span>';
+      m.children[0].textContent=o.name; m.children[1].textContent=o.w+'×'+o.h;
+      f.append(im,m); gal.appendChild(f);
+    });
+    $('empty').hidden = sources.length>0;
+    $('save').disabled = $('share').disabled = outputs.length===0;
+  }
+
+  async function load(files){
+    const list=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|heic|webp)$/i.test(f.name));
+    if(!list.length){$('status').textContent='이미지 파일만 넣을 수 있어요.'; return;}
+    $('status').textContent=list.length+'장 여는 중…';
+    for(const f of list){
+      try{
+        const bmp=await createImageBitmap(f,{imageOrientation:'from-image',premultiplyAlpha:'none',colorSpaceConversion:'default'});
+        sources.push({name:f.name,bmp});
+      }catch(e){ $('status').textContent=f.name+'을(를) 열지 못했어요. JPG나 PNG로 다시 시도해 보세요.'; }
+    }
+    rebuild();
+  }
+
+  $('pick').addEventListener('click',()=>$('file').click());
+  $('file').addEventListener('change',e=>{load(e.target.files); e.target.value='';});
+  $('clear').addEventListener('click',()=>{sources.forEach(s=>s.bmp.close&&s.bmp.close()); sources=[]; job++; outputs.forEach(o=>URL.revokeObjectURL(o.url)); outputs=[]; drawGallery(); $('status').textContent='';});
+
+  $('save').addEventListener('click',async()=>{
+    for(const o of outputs){
+      const a=document.createElement('a'); a.href=o.url; a.download=o.name; document.body.appendChild(a); a.click(); a.remove();
+      await new Promise(r=>setTimeout(r,350));
+    }
+    $('status').textContent=outputs.length+'장 저장 요청을 보냈어요. 다운로드 폴더나 갤러리에서 확인하세요.';
+  });
+
+  $('share').addEventListener('click',async()=>{
+    const files=outputs.map(o=>new File([o.blob],o.name,{type:'image/png'}));
+    try{
+      if(navigator.canShare && navigator.canShare({files})){ await navigator.share({files}); }
+      else { $('status').textContent='이 브라우저는 파일 공유를 지원하지 않아요. ‘저장’ 후 인스타그램에서 고르세요.'; }
+    }catch(e){ if(e.name!=='AbortError') $('status').textContent='공유하지 못했어요. ‘저장’ 후 인스타그램에서 고르세요.'; }
+  });
+
+  if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+  if(document.fonts && document.fonts.load) document.fonts.load('300 17px Inter').then(()=>{ if(sources.length) rebuild(); }).catch(()=>{});
+  drawGallery();
+})();
+</script>
+</body>
+</html>
